@@ -1,0 +1,8 @@
+com\scenery\web\JsonUtil.class
+com\scenery\web\PhotoServlet.class
+com\scenery\web\ImageServlet.class
+com\scenery\web\UploadServlet.class
+com\scenery\web\ViewServlet.class
+com\scenery\store\PhotoStore$Album.class
+com\scenery\store\PhotoStore.class
+com\scenery\model\Photo.class
