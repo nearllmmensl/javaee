@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>分类 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .wrap { max-width: 1000px; margin: 40px auto; padding: 0 40px; }
+        h1 { font-size: 28px; margin-bottom: 8px; }
+        .subtitle { color: #888; margin-bottom: 30px; }
+        .section { margin-bottom: 40px; }
+        .section-title { font-size: 20px; margin-bottom: 18px; border-left: 4px solid #4CAF50; padding-left: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .cat-card { background: #1a1a2e; border-radius: 10px; padding: 24px; text-align: center; text-decoration: none; color: inherit; transition: transform 0.2s; }
+        .cat-card:hover { transform: translateY(-4px); background: #22223a; }
+        .cat-card .icon { font-size: 36px; margin-bottom: 10px; }
+        .cat-card .name { font-size: 15px; color: #ddd; margin-bottom: 4px; }
+        .cat-card .desc { font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <th:block th:if="${session.currentUser != null}">
+                <a href="/photo/upload">上传</a>
+                <a href="/user/profile" th:text="${session.currentUser.username}">我的</a>
+                <a href="/auth/logout">退出</a>
+            </th:block>
+            <th:block th:if="${session.currentUser == null}">
+                <a href="/auth/login">登录</a>
+                <a href="/auth/register">注册</a>
+            </th:block>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <h1>📂 分类浏览</h1>
+        <p class="subtitle">按自然类型或地区快速找到感兴趣的美景</p>
+
+        <div class="section">
+            <h2 class="section-title">🏔 自然类型</h2>
+            <div class="grid">
+                <a class="cat-card" th:each="c : ${natureTypes}" th:href="@{/categories/nature/{id}(id=${c.id})}">
+                    <div class="icon">🌿</div>
+                    <div class="name" th:text="${c.name}">名称</div>
+                    <div class="desc" th:text="${c.description}">描述</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🌏 地区</h2>
+            <div class="grid">
+                <a class="cat-card" th:each="r : ${regions}" th:href="@{/categories/region/{id}(id=${r.id})}">
+                    <div class="icon">📍</div>
+                    <div class="name" th:text="${r.name}">名称</div>
+                    <div class="desc" th:text="${r.description}">描述</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

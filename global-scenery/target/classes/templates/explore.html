@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>探索 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 40px; display: flex; gap: 24px; }
+        .sidebar { width: 240px; flex-shrink: 0; }
+        .content { flex: 1; }
+        .panel { background: #1a1a2e; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+        .panel h3 { font-size: 15px; margin-bottom: 12px; color: #4CAF50; border-left: 3px solid #4CAF50; padding-left: 8px; }
+        .panel a { display: block; padding: 8px 10px; color: #bbb; text-decoration: none; font-size: 14px; border-radius: 5px; transition: all 0.2s; }
+        .panel a:hover, .panel a.active { background: #4CAF5022; color: #4CAF50; }
+        .panel a.active { background: #4CAF5044; }
+        .search-box { display: flex; gap: 8px; margin-bottom: 16px; }
+        .search-box input { flex: 1; padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: #1a1a2e; color: #fff; font-size: 14px; }
+        .search-box button { padding: 10px 20px; background: #4CAF50; border: none; color: #fff; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .photo-card { background: #1a1a2e; border-radius: 10px; overflow: hidden; transition: transform 0.2s; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+        .photo-card:hover { transform: translateY(-4px); }
+        .photo-card img { width: 100%; height: 200px; object-fit: cover; background: #222; display: block; }
+        .photo-card .noimg { width: 100%; height: 200px; background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; text-align: center; padding: 10px; }
+        .photo-card .info { padding: 10px 12px; }
+        .photo-card .title { font-size: 14px; color: #ddd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .photo-card .meta { font-size: 12px; color: #777; margin-top: 4px; display: flex; justify-content: space-between; }
+        .empty { text-align: center; padding: 60px 20px; color: #666; }
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+        .pagination a, .pagination span { padding: 8px 14px; border-radius: 5px; background: #1a1a2e; color: #bbb; text-decoration: none; font-size: 13px; }
+        .pagination a:hover { background: #4CAF5044; color: #4CAF50; }
+        .pagination .current { background: #4CAF50; color: #fff; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag-list a { padding: 4px 10px; background: #222; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <th:block th:if="${session.currentUser != null}">
+                <a href="/photo/upload">上传</a>
+                <a href="/user/profile" th:text="${session.currentUser.username}">用户名</a>
+                <a href="/auth/logout">退出</a>
+            </th:block>
+            <th:block th:if="${session.currentUser == null}">
+                <a href="/auth/login">登录</a>
+                <a href="/auth/register">注册</a>
+            </th:block>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <form class="search-box" action="/search" method="get">
+                <input type="text" name="q" th:value="${keyword}" placeholder="搜索美景、标签…" required>
+                <button type="submit">🔍</button>
+            </form>
+
+            <div class="panel">
+                <h3>🏔 自然类型</h3>
+                <a th:each="c : ${natureTypes}" th:href="@{/categories/nature/{id}(id=${c.id})}"
+                   th:text="${c.name}">类型</a>
+            </div>
+
+            <div class="panel">
+                <h3>🌏 地区</h3>
+                <a th:each="r : ${regions}" th:href="@{/categories/region/{id}(id=${r.id})}"
+                   th:text="${r.name}">地区</a>
+            </div>
+
+            <div class="panel">
+                <h3>🏷 热门标签</h3>
+                <div class="tag-list">
+                    <a th:each="t : ${tags}" th:href="@{/search(q=${t.name})}" th:text="'#' + ${t.name}">标签</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div th:if="${keyword != null}" style="margin-bottom:15px;color:#aaa;">
+                搜索结果：<span style="color:#4CAF50" th:text="'' + ${keyword}"></span>
+            </div>
+
+            <div class="photo-grid" th:if="${photos != null and photos.content.size() > 0}">
+                <a th:href="@{/photo/detail/{id}(id=${p.id})}" class="photo-card" th:each="p : ${photos.content}">
+                    <img th:if="${p.thumbnailUrl}" th:src="${p.thumbnailUrl}" th:alt="${p.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="noimg" th:text="${p.title}" style="display:none;">图片加载失败</div>
+                    <div class="info">
+                        <div class="title" th:text="${p.title}">标题</div>
+                        <div class="meta">
+                            <span th:text="${p.category != null ? p.category.name : '未分类'}">分类</span>
+                            <span>👁 <span th:text="${p.viewCount}">0</span> · ❤ <span th:text="${p.likeCount}">0</span></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="empty" th:if="${photos == null or photos.content.size() == 0}">暂无图片，<a href="/photo/upload" style="color:#4CAF50">上传第一张</a></div>
+
+            <div class="pagination" th:if="${totalPages > 1}">
+                <a th:if="${currentPage > 0}" th:href="@{/explore(page=${currentPage - 1})}">上一页</a>
+                <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                    <a th:if="${i != currentPage}" th:href="@{/explore(page=${i})}" th:text="${i + 1}">1</a>
+                    <span th:if="${i == currentPage}" class="current" th:text="${i + 1}">1</span>
+                </span>
+                <a th:if="${currentPage < totalPages - 1}" th:href="@{/explore(page=${currentPage + 1})}">下一页</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

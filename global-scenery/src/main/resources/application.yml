@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:sqlite:D:/Tools/global-scenery/scenery.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  mvc:
+    static-path-pattern: /static/**
+
+file:
+  upload:
+    path: D:/Tools/global-scenery/src/main/webapp/static/uploads/
+    original-dir: original
+    thumb-dir: thumbnail
+    thumb-width: 300
+    thumb-height: 300
+
+logging:
+  level:
+    com.scenery: DEBUG
+    org.hibernate.SQL: WARN

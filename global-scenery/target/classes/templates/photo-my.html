@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的作品 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .wrap { max-width: 1100px; margin: 30px auto; padding: 0 40px; }
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .photo-card { background: #1a1a2e; border-radius: 10px; overflow: hidden; transition: transform 0.2s; }
+        .photo-card:hover { transform: translateY(-4px); }
+        .photo-card img, .photo-card .ph { width: 100%; height: 180px; background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; align-items: center; justify-content: center; font-size: 12px; padding: 8px; text-align: center; }
+        .photo-card .info { padding: 10px 12px; }
+        .photo-card .title { font-size: 14px; color: #ddd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 6px; }
+        .photo-card .meta { font-size: 12px; color: #777; display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .photo-card .actions { display: flex; gap: 8px; }
+        .mini-btn { padding: 4px 10px; font-size: 12px; border-radius: 4px; text-decoration: none; }
+        .view { background: #4CAF5044; color: #4CAF50; }
+        .del { background: #ff444444; color: #ff6666; border: none; cursor: pointer; padding: 4px 10px; font-size: 12px; border-radius: 4px; }
+        .empty { text-align: center; padding: 80px 20px; color: #666; }
+        .empty a { color: #4CAF50; }
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+        .pagination a, .pagination span { padding: 8px 14px; border-radius: 5px; background: #1a1a2e; color: #bbb; text-decoration: none; font-size: 13px; }
+        .pagination .current { background: #4CAF50; color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <a href="/photo/upload">上传</a>
+            <a href="/user/profile" th:text="${session.currentUser.username}">我的</a>
+            <a href="/auth/logout">退出</a>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <h1>📷 我的作品</h1>
+
+        <div class="photo-grid" th:if="${photos != null and photos.content.size() > 0}">
+            <div class="photo-card" th:each="p : ${photos.content}">
+                <a th:href="@{/photo/detail/{id}(id=${p.id})}">
+                    <img th:if="${p.thumbnailUrl}" th:src="${p.thumbnailUrl}" th:alt="${p.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="ph" th:text="${p.title}" style="display:none;">加载中</div>
+                </a>
+                <div class="info">
+                    <div class="title" th:text="${p.title}">标题</div>
+                    <div class="meta">
+                        <span>👁 <span th:text="${p.viewCount}">0</span></span>
+                        <span>❤️ <span th:text="${p.likeCount}">0</span></span>
+                    </div>
+                    <div class="actions">
+                        <a class="mini-btn view" th:href="@{/photo/detail/{id}(id=${p.id})}">查看</a>
+                        <form th:action="@{/photo/delete/{id}(id=${p.id})}" method="post" style="display:inline;" onsubmit="return confirm('确定删除这张图片吗？')">
+                            <button type="submit" class="del">删除</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="empty" th:if="${photos == null or photos.content.size() == 0}">
+            你还没有上传作品，<a href="/photo/upload">立即上传第一张</a>吧！
+        </div>
+
+        <div class="pagination" th:if="${totalPages > 1}">
+            <a th:if="${currentPage > 0}" th:href="@{/photo/my(page=${currentPage - 1})}">上一页</a>
+            <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:if="${i != currentPage}" th:href="@{/photo/my(page=${i})}" th:text="${i + 1}">1</a>
+                <span th:if="${i == currentPage}" class="current" th:text="${i + 1}">1</span>
+            </span>
+            <a th:if="${currentPage < totalPages - 1}" th:href="@{/photo/my(page=${currentPage + 1})}">下一页</a>
+        </div>
+    </div>
+</body>
+</html>

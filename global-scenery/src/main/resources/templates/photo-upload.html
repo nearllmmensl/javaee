@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>上传美景 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .wrap { max-width: 720px; margin: 40px auto; padding: 0 40px; }
+        .wrap h1 { font-size: 26px; margin-bottom: 24px; }
+        .form-box { background: #1a1a2e; border-radius: 12px; padding: 32px; }
+        .field { margin-bottom: 20px; }
+        .field label { display: block; margin-bottom: 8px; font-size: 14px; color: #aaa; }
+        .field input[type="text"], .field textarea, .field select {
+            width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+            background: #0f0f1a; color: #fff; font-size: 15px; outline: none; font-family: inherit;
+        }
+        .field textarea { min-height: 100px; resize: vertical; }
+        .field input:focus, .field textarea:focus, .field select:focus { border-color: #4CAF50; }
+        .field select option { background: #1a1a2e; color: #fff; }
+        .upload-area {
+            border: 2px dashed rgba(255,255,255,0.25); border-radius: 10px;
+            padding: 40px; text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .upload-area:hover, .upload-area.dragover { border-color: #4CAF50; background: #4CAF5011; }
+        .upload-area p { color: #888; margin-top: 10px; }
+        .upload-area .big { font-size: 40px; }
+        .submit-btn {
+            width: 100%; padding: 14px; background: #4CAF50; border: none; color: #fff;
+            border-radius: 8px; font-size: 16px; cursor: pointer; transition: background 0.2s;
+        }
+        .submit-btn:hover { background: #45a049; }
+        .error { background: #ff444433; color: #ff6666; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; text-align: center; }
+        .preview { margin-top: 12px; text-align: center; display: none; }
+        .preview img { max-width: 100%; max-height: 300px; border-radius: 8px; }
+        .row { display: flex; gap: 16px; }
+        .row .field { flex: 1; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <a href="/photo/upload">上传</a>
+            <a href="/user/profile" th:text="${session.currentUser.username}">我的</a>
+            <a href="/auth/logout">退出</a>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <h1>📤 上传美景图片</h1>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <form class="form-box" method="post" action="/photo/upload" enctype="multipart/form-data">
+            <div class="field">
+                <label>选择图片文件</label>
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="big">🖼️</div>
+                    <p>点击或拖拽图片到此处<br><span style="font-size:12px;">支持 JPG / PNG，单文件最大 10MB</span></p>
+                    <input type="file" id="fileInput" name="file" accept="image/*" required style="display:none" onchange="previewFile(this)">
+                </div>
+                <div class="preview" id="preview"><img id="previewImg" alt="预览"></div>
+            </div>
+
+            <div class="field">
+                <label>标题 *</label>
+                <input type="text" name="title" required maxlength="100" placeholder="为这张美景起个好名字">
+            </div>
+
+            <div class="field">
+                <label>描述</label>
+                <textarea name="description" placeholder="讲讲这张照片背后的故事…"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>自然类型</label>
+                    <select name="categoryId">
+                        <option value="">— 请选择 —</option>
+                        <option th:each="c : ${natureTypes}" th:value="${c.id}" th:text="${c.name}">类型</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>所属地区</label>
+                    <select name="regionId">
+                        <option value="">— 请选择 —</option>
+                        <option th:each="r : ${regions}" th:value="${r.id}" th:text="${r.name}">地区</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>标签（多个用逗号分隔）</label>
+                <input type="text" name="tags" placeholder="例如：日落, 山峰, 探险">
+            </div>
+
+            <button type="submit" class="submit-btn">✨ 发布</button>
+        </form>
+    </div>
+
+    <script>
+        function previewFile(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('preview').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

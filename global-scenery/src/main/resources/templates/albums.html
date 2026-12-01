@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>相册 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .wrap { max-width: 1000px; margin: 40px auto; padding: 0 40px; }
+        h1 { font-size: 28px; margin-bottom: 6px; }
+        .subtitle { color: #888; margin-bottom: 30px; }
+        .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+        .album-card { background: #1a1a2e; border-radius: 12px; overflow: hidden; transition: transform 0.2s; }
+        .album-card:hover { transform: translateY(-4px); }
+        .album-cover { height: 160px; background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .album-info { padding: 14px 16px; }
+        .album-info .name { font-size: 16px; margin-bottom: 4px; }
+        .album-info .desc { font-size: 12px; color: #777; margin-bottom: 8px; }
+        .album-info .meta { font-size: 12px; color: #666; display: flex; justify-content: space-between; }
+        .empty { text-align: center; padding: 60px 20px; color: #666; }
+        .empty a { color: #4CAF50; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <th:block th:if="${session.currentUser != null}">
+                <a href="/photo/upload">上传</a>
+                <a href="/user/profile" th:text="${session.currentUser.username}">我的</a>
+                <a href="/auth/logout">退出</a>
+            </th:block>
+            <th:block th:if="${session.currentUser == null}">
+                <a href="/auth/login">登录</a>
+                <a href="/auth/register">注册</a>
+            </th:block>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <h1>📚 精彩相册</h1>
+        <p class="subtitle">按主题合集浏览精选美景</p>
+
+        <div class="album-grid" th:if="${albums != null and albums.size() > 0}">
+            <div class="album-card" th:each="a : ${albums}">
+                <div class="album-cover">🖼️</div>
+                <div class="album-info">
+                    <div class="name" th:text="${a.title}">相册名</div>
+                    <div class="desc" th:text="${a.description}">描述</div>
+                    <div class="meta">
+                        <span>👤 <span th:text="${a.owner != null ? a.owner.username : ''}">作者</span></span>
+                        <span>📷 <span th:text="${a.photos != null ? a.photos.size() : 0}">0</span> 张</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="empty" th:if="${albums == null or albums.size() == 0}">
+            还没有相册，<a href="/photo/upload">先上传一些图片</a>吧！
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.example:global-scenery >---------------------
+[INFO] Building 全球自然美景展示站 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.5:run (default-cli) > test-compile @ global-scenery >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ global-scenery ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ global-scenery ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 29 source files with javac [debug release 21] to target\classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ global-scenery ---
+[INFO] skip non existing resourceDirectory D:\Tools\global-scenery\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ global-scenery ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.2.5:run (default-cli) < test-compile @ global-scenery <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.5:run (default-cli) @ global-scenery ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-11-10T13:59:13.477+08:00  INFO 23316 --- [           main] com.scenery.SceneryApplication           : Starting SceneryApplication using Java 21.0.11 with PID 23316 (D:\Tools\global-scenery\target\classes started by 1 in D:\Tools\global-scenery)
+2026-11-10T13:59:13.480+08:00 DEBUG 23316 --- [           main] com.scenery.SceneryApplication           : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-11-10T13:59:13.482+08:00  INFO 23316 --- [           main] com.scenery.SceneryApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-11-10T13:59:14.119+08:00  INFO 23316 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-10T13:59:14.222+08:00  INFO 23316 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 89 ms. Found 8 JPA repository interfaces.
+2026-11-10T13:59:14.737+08:00  INFO 23316 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-10T13:59:14.743+08:00  INFO 23316 --- [           main] o.a.catalina.core.AprLifecycleListener   : Loaded Apache Tomcat Native library [2.0.14] using APR version [1.7.6].
+2026-11-10T13:59:14.748+08:00  INFO 23316 --- [           main] o.a.catalina.core.AprLifecycleListener   : OpenSSL successfully initialized [OpenSSL 3.5.5 27 Jan 2026]
+2026-11-10T13:59:14.758+08:00  INFO 23316 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-10T13:59:14.759+08:00  INFO 23316 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-11-10T13:59:14.841+08:00  INFO 23316 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-10T13:59:14.843+08:00  INFO 23316 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1315 ms
+2026-11-10T13:59:14.985+08:00  INFO 23316 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-10T13:59:15.042+08:00  INFO 23316 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-11-10T13:59:15.072+08:00  INFO 23316 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-10T13:59:15.283+08:00  INFO 23316 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-10T13:59:15.320+08:00  INFO 23316 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-10T13:59:15.677+08:00  INFO 23316 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.sqlite.jdbc4.JDBC4Connection@1216eb3f
+2026-11-10T13:59:15.684+08:00  INFO 23316 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-10T13:59:16.708+08:00  INFO 23316 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-10T13:59:16.780+08:00  INFO 23316 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-10T13:59:17.195+08:00  INFO 23316 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-10T13:59:18.133+08:00  WARN 23316 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-10T13:59:18.794+08:00  INFO 23316 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-11-10T13:59:18.807+08:00  INFO 23316 --- [           main] com.scenery.SceneryApplication           : Started SceneryApplication in 5.807 seconds (process running for 6.414)
+2026-11-10T13:59:27.859+08:00  INFO 23316 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-10T13:59:27.864+08:00  INFO 23316 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-10T13:59:27.866+08:00  INFO 23316 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-10T14:05:43.757+08:00  WARN 23316 --- [nio-8080-exec-6] o.s.web.servlet.PageNotFound             : No mapping for GET /@vite/client
+2026-11-10T14:05:43.761+08:00  WARN 23316 --- [nio-8080-exec-6] o.s.web.servlet.PageNotFound             : No endpoint GET /@vite/client.
+2026-11-10T14:05:53.267+08:00  WARN 23316 --- [nio-8080-exec-5] o.s.web.servlet.PageNotFound             : No mapping for GET /@vite/client
+2026-11-10T14:05:53.268+08:00  WARN 23316 --- [nio-8080-exec-5] o.s.web.servlet.PageNotFound             : No endpoint GET /@vite/client.
+2026-11-10T14:06:10.541+08:00  WARN 23316 --- [nio-8080-exec-2] o.s.web.servlet.PageNotFound             : No mapping for GET /favicon.ico
+2026-11-10T14:06:10.542+08:00  WARN 23316 --- [nio-8080-exec-2] o.s.web.servlet.PageNotFound             : No endpoint GET /favicon.ico.

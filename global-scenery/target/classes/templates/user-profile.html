@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心 · 全球自然美景</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: #0f0f1a; min-height: 100vh; color: #fff; }
+        header { background: rgba(15,15,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: bold; color: #4CAF50; }
+        nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+        nav a:hover { color: #4CAF50; }
+        .wrap { max-width: 900px; margin: 40px auto; padding: 0 40px; }
+        .profile-card { background: #1a1a2e; border-radius: 14px; padding: 40px; display: flex; gap: 30px; align-items: center; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #4CAF50, #2a5298); display: flex; align-items: center; justify-content: center; font-size: 40px; color: #fff; }
+        .info h1 { font-size: 24px; margin-bottom: 6px; }
+        .info p { color: #888; font-size: 14px; margin-bottom: 14px; }
+        .stat-row { display: flex; gap: 24px; }
+        .stat { font-size: 14px; color: #aaa; }
+        .stat span { color: #4CAF50; font-weight: bold; font-size: 18px; margin-right: 4px; }
+        .action-row { margin-top: 30px; display: flex; gap: 10px; }
+        .btn { padding: 10px 22px; border-radius: 6px; text-decoration: none; font-size: 14px; border: none; cursor: pointer; display: inline-block; }
+        .btn-primary { background: #4CAF50; color: #fff; }
+        .btn-outline { background: transparent; color: #aaa; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-outline:hover { color: #fff; border-color: #4CAF50; }
+        .section-title { font-size: 18px; margin: 40px 0 16px; border-left: 4px solid #4CAF50; padding-left: 12px; }
+        .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+        .mini-card { background: #1a1a2e; border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform 0.2s; }
+        .mini-card:hover { transform: translateY(-3px); }
+        .mini-card img, .mini-card .ph { width: 100%; height: 120px; background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; align-items: center; justify-content: center; font-size: 12px; padding: 8px; text-align: center; }
+        .mini-card .t { padding: 8px 10px; font-size: 13px; color: #ddd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .mini-card .d { padding: 0 10px 10px; font-size: 11px; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 全球自然美景</div>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/explore">探索</a>
+            <a href="/categories">分类</a>
+            <a href="/albums">相册</a>
+            <a href="/photo/upload">上传</a>
+            <a href="/user/profile" th:text="${user.username}">我的</a>
+            <a href="/auth/logout">退出</a>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <div class="profile-card">
+            <div class="avatar" th:text="${user.username.substring(0,1).toUpperCase()}">U</div>
+            <div class="info">
+                <h1 th:text="${user.username}">用户名</h1>
+                <p th:if="${user.email}" th:text="'📧 ' + ${user.email}">邮箱</p>
+                <p th:if="${user.email == null}" style="color:#555;">尚未设置邮箱</p>
+                <div class="stat-row">
+                    <div class="stat"><span th:text="${photoCount}">0</span> 作品</div>
+                    <div class="stat"><span th:text="${albumCount}">0</span> 相册</div>
+                    <div class="stat"><span th:text="${favoriteCount}">0</span> 收藏</div>
+                    <div class="stat">🕐 加入于 <span th:text="${#temporals.format(user.createTime, 'yyyy-MM-dd')}"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <a href="/photo/upload" class="btn btn-primary">📤 继续上传</a>
+            <a href="/photo/my" class="btn btn-outline">📷 我的作品</a>
+            <a href="/auth/logout" class="btn btn-outline">🚪 退出登录</a>
+        </div>
+
+        <h3 class="section-title">📚 我的相册</h3>
+        <form action="/album/create" method="post" style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+            <input name="title" placeholder="相册标题" required style="flex:1; min-width:200px; padding:10px 14px; background:#1a1a2e; border:1px solid rgba(255,255,255,0.15); border-radius:8px; color:#fff; font-size:14px;">
+            <input name="description" placeholder="相册描述（可选）" style="flex:2; min-width:200px; padding:10px 14px; background:#1a1a2e; border:1px solid rgba(255,255,255,0.15); border-radius:8px; color:#fff; font-size:14px;">
+            <button type="submit" class="btn btn-primary">➕ 创建相册</button>
+        </form>
+        <div class="mini-grid" th:if="${myAlbums != null and myAlbums.size() > 0}">
+            <a th:each="a : ${myAlbums}" class="mini-card">
+                <img th:if="${a.coverUrl}" th:src="${a.coverUrl}" th:alt="${a.title}">
+                <div th:if="${a.coverUrl == null}" class="ph">暂无封面</div>
+                <div class="t" th:text="${a.title}">相册名</div>
+                <div class="d" th:text="${a.photos.size()} + ' 张'">0 张</div>
+            </a>
+        </div>
+        <div th:if="${myAlbums == null or myAlbums.isEmpty()}" style="color:#777; font-size:14px;">还没有相册，创建第一个吧～</div>
+
+        <h3 class="section-title">⭐ 我的收藏</h3>
+        <div class="mini-grid" th:if="${myFavorites != null and myFavorites.size() > 0}">
+            <a th:each="f : ${myFavorites}" th:href="@{/photo/detail/{id}(id=${f.photo.id})}" class="mini-card">
+                <img th:if="${f.photo.thumbnailUrl}" th:src="${f.photo.thumbnailUrl}" th:alt="${f.photo.title}">
+                <div th:if="${f.photo.thumbnailUrl == null}" class="ph" th:text="${f.photo.title}">图片</div>
+                <div class="t" th:text="${f.photo.title}">标题</div>
+                <div class="d" th:text="${#temporals.format(f.createTime, 'yyyy-MM-dd')}">收藏时间</div>
+            </a>
+        </div>
+        <div th:if="${myFavorites == null or myFavorites.isEmpty()}" style="color:#777; font-size:14px;">还没有收藏任何图片</div>
+    </div>
+</body>
+</html>
